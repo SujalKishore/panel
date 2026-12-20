@@ -1,4 +1,6 @@
+
 name: Android APK
+
 on:
   workflow_dispatch:
     inputs:
@@ -10,43 +12,72 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+
 permissions:
   contents: read
+
 concurrency:
   group: panel-${{ github.ref }}
   cancel-in-progress: false
+
 jobs:
   android:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-java@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - run: npm install
-      - name: Build web app
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Next.js application
         env:
           NEXT_PUBLIC_RELEASE_REPO: ${{ github.repository }}
         run: |
           export NEXT_PUBLIC_APP_VERSION=$(node -p "require('./package.json').version")
           npm run build
-      - run: npx cap add android && npx cap sync android
+
+      - name: Generate Android project
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
       - name: Add native updater
         run: python3 native/prepare.py
+
       - name: Set Android version
         run: |
           VERSION=$(node -p "require('./package.json').version")
           CODE=$(node -p "require('./package.json').version.split('.').reduce((a,b)=>a*1000+Number(b),0)")
+
           sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]+\"/versionName \"$VERSION\"/" android/app/build.gradle
-      - name: Build and sign
+
+          echo "Application version: $VERSION"
+          echo "Android version code: $CODE"
+
+      - name: Build and sign APK
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STOREPASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
@@ -54,31 +85,82 @@ jobs:
           ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           if [ -z "$KEYSTORE" ]; then
-            echo 'No persistent signing key configured; building test APK only.'
-            cd android && bash gradlew assembleDebug && cd ..
+            echo "No permanent signing key configured."
+            echo "Building debug APK for testing only."
+
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug
+            cd ..
+
             cp android/app/build/outputs/apk/debug/app-debug.apk PANEL.apk
+
           else
+            echo "Building permanently signed release APK."
+
             printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/panel.jks"
-            cd android && bash gradlew assembleRelease && cd ..
+
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleRelease
+            cd ..
+
             TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-            "$TOOLS/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-            "$TOOLS/apksigner" sign --ks "$RUNNER_TEMP/panel.jks" --ks-key-alias "$ALIAS" --ks-pass env:STOREPASS --key-pass env:KEYPASS --out PANEL.apk "$RUNNER_TEMP/aligned.apk"
-            "$TOOLS/apksigner" verify PANEL.apk
+
+            "$TOOLS/zipalign" -p -f 4 \
+              android/app/build/outputs/apk/release/app-release-unsigned.apk \
+              "$RUNNER_TEMP/aligned.apk"
+
+            "$TOOLS/apksigner" sign \
+              --ks "$RUNNER_TEMP/panel.jks" \
+              --ks-key-alias "$ALIAS" \
+              --ks-pass env:STOREPASS \
+              --key-pass env:KEYPASS \
+              --out PANEL.apk \
+              "$RUNNER_TEMP/aligned.apk"
+
+            "$TOOLS/apksigner" verify --verbose PANEL.apk
+
+            echo "APK signed successfully."
           fi
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
           name: PANEL-APK
           path: PANEL.apk
+          retention-days: 14
+
       - name: Publish signed release
         if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEYSTORE" || { echo 'Signing secrets required for releases'; exit 1; }
-          TAG="v$(node -p "require('./package.json').version")"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists. Increment package.json version for a new release."
+          if [ -z "$KEYSTORE" ]; then
+            echo "Permanent signing secrets are required to publish releases."
             exit 1
           fi
-          gh release create "$TAG" PANEL.apk --target "$GITHUB_SHA" --title "PANEL $TAG" --generate-notes
+
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists."
+            echo "Increment the version in package.json before publishing."
+            exit 1
+          fi
+
+          gh release create "$TAG" PANEL.apk \
+            --target "$GITHUB_SHA" \
+            --title "PANEL $TAG" \
+            --generate-notes \
+            --latest
+
+          echo "PANEL $TAG published successfully."
+
+      - name: Cleanup signing files
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/panel.jks"
+          rm -f "$RUNNER_TEMP/aligned.apk"
