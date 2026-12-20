@@ -20,7 +20,7 @@ public class PanelUpdater extends Plugin {
         if (!url.matches("https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/PANEL\\.apk")) { call.reject("Invalid release URL"); return; }
         if (!busy.compareAndSet(false,true)) { call.reject("Download already running"); return; }
         new Thread(() -> {
-            File target=apk(), temp=new File(target.getParentFile(),"PANEL.part");
+            File target=apk(), temp=new File(target.getParentFile(),"PANEL.partial.apk");
             HttpURLConnection c=null;
             try {
                 target.getParentFile().mkdirs(); target.delete();
@@ -50,6 +50,7 @@ public class PanelUpdater extends Plugin {
                 }
                 Uri uri=FileProvider.getUriForFile(getContext(),getContext().getPackageName()+".fileprovider",apk());
                 Intent intent=new Intent(Intent.ACTION_VIEW);intent.setDataAndType(uri,"application/vnd.android.package-archive");intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                intent.setClipData(android.content.ClipData.newRawUri("PANEL update", uri));
                 getActivity().startActivity(intent);result.put("permissionRequired",false);call.resolve(result);
             }catch(Exception e){call.reject(e.getMessage());}
         });

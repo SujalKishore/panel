@@ -1,3 +1,7 @@
+# 0.0.3 — Stability
+
+Gradle release signing, certificate and alignment checks, automatic publishing, installer URI grant improvements. Existing library and UI unchanged.
+
 # PANEL 0.0.2
 - Mobile editorial home, five themes, five-tab navigation and quick links.
 - Favorites, ratings, library search, sorting, status filters, removal confirmation.
