@@ -1,6 +1,6 @@
 {
   "name": "panel-reader",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -19,7 +19,8 @@
     "@capacitor/app": "^7.0.0",
     "@capacitor/browser": "^7.0.0",
     "@zip.js/zip.js": "^2.7.57",
-    "node-unrar-js": "2.0.2"
+    "node-unrar-js": "2.0.2",
+    "pdfjs-dist": "4.10.38"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

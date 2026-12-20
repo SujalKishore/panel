@@ -57,3 +57,7 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 ## Beta 0.1.4
 - Offline local cover thumbnails, sequential backfill and retry.
 - Storage estimate and avoidance of redundant archive writes.
+
+## Beta 0.1.5
+- Fixed viewport shell and independently scrolling content; constrained release notes and removed raw URLs.
+- Added on-demand PDF page rendering and PDF cover generation.
