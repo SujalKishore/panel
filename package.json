@@ -1,6 +1,6 @@
 {
   "name": "panel-reader",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,11 +12,11 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "lucide-react": "^0.468.0",
-    "jszip": "^3.10.1",
     "@capacitor/core": "^7.4.0",
     "@capacitor/android": "^7.4.0",
     "@capacitor/app": "^7.0.0",
-    "@capacitor/browser": "^7.0.0"
+    "@capacitor/browser": "^7.0.0",
+    "@zip.js/zip.js": "^2.7.57"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

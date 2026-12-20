@@ -1,3 +1,15 @@
+# v0.0.5 — Performance hotfix
+- Random-access CBZ reading from stored blobs; serial on-demand extraction.
+- Three-page cache in single mode; five-page batches in vertical mode.
+- Release image URLs and archive on reader exit.
+- Preserve existing IndexedDB and library metadata.
+
+# v0.0.4
+
+- Discovery categories, curated search shortcuts, result counts and empty states.
+- Retains v0.0.3 signing and native updater; existing storage unchanged.
+- Google Books results are keyword-based, not verified publisher catalogs.
+
 # 0.0.3 — Stability
 
 Gradle release signing, certificate and alignment checks, automatic publishing, installer URI grant improvements. Existing library and UI unchanged.
