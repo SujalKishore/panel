@@ -1,11 +1,13 @@
 {
   "name": "panel-reader",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/prepare-rar.cjs",
+    "predev": "node scripts/prepare-rar.cjs"
   },
   "dependencies": {
     "next": "^15.5.0",
@@ -16,7 +18,8 @@
     "@capacitor/android": "^7.4.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/browser": "^7.0.0",
-    "@zip.js/zip.js": "^2.7.57"
+    "@zip.js/zip.js": "^2.7.57",
+    "node-unrar-js": "2.0.2"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

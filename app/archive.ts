@@ -1,5 +1,8 @@
+import {openRar} from './rar';
 import {BlobReader, BlobWriter, ZipReader} from '@zip.js/zip.js';
 export async function openArchive(file: File) {
+  const magic = new Uint8Array(await file.slice(0,8).arrayBuffer());
+  if (magic[0]===0x52 && magic[1]===0x61 && magic[2]===0x72 && magic[3]===0x21) return openRar(file);
   const reader = new ZipReader(new BlobReader(file));
   try {
     const entries = (await reader.getEntries()).filter(e => !e.directory && /\.(jpg|jpeg|png|webp|gif)$/i.test(e.filename) && !e.filename.startsWith('__MACOSX/')).sort((a,b)=>a.filename.localeCompare(b.filename,undefined,{numeric:true}));

@@ -1,3 +1,9 @@
+## 0.0.8
+- CBR/RAR import and page extraction in a dedicated worker.
+- Archive signature detection and clearer import errors.
+- Existing CBZ reader and native updater retained.
+- RAR decoder loads compressed archive into memory; solid archives may be slower. Password-protected archives are unsupported.
+
 ## 0.0.7
 - Native PackageInstaller sessions, unique APK names, SHA-256 verification using GitHub release asset digest, package/version/signature checks and installer status messages.
 
