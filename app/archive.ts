@@ -1,11 +1,17 @@
+import {range,linkedFile,type LinkInfo} from './linked';
 import {openPdf} from './pdf';
 import {openRar} from './rar';
-import {BlobReader, BlobWriter, TextWriter, ZipReader} from '@zip.js/zip.js';
-export async function openArchive(file: File) {
-  const magic = new Uint8Array(await file.slice(0,8).arrayBuffer());
-  if (magic[0]===0x25 && magic[1]===0x50 && magic[2]===0x44 && magic[3]===0x46) return openPdf(file);
-  if (magic[0]===0x52 && magic[1]===0x61 && magic[2]===0x72 && magic[3]===0x21) return openRar(file);
-  const reader = new ZipReader(new BlobReader(file));
+import {Reader, BlobReader, BlobWriter, TextWriter, ZipReader} from '@zip.js/zip.js';
+class LinkedReader extends Reader<LinkInfo> {
+  constructor(info:LinkInfo){super(info);this.size=info.size;}
+  async readUint8Array(index:number,length:number){return range(this.data,index,index+length);}
+}
+export async function openArchive(file: File | LinkInfo) {
+  const linked=!(file instanceof File);
+  const magic = linked ? await range(file,0,Math.min(8,file.size)) : new Uint8Array(await file.slice(0,8).arrayBuffer());
+  if (magic[0]===0x25 && magic[1]===0x50 && magic[2]===0x44 && magic[3]===0x46) return openPdf(linked?await linkedFile(file):file);
+  if (magic[0]===0x52 && magic[1]===0x61 && magic[2]===0x72 && magic[3]===0x21) return openRar(linked?await linkedFile(file):file);
+  const reader = new ZipReader(linked?new LinkedReader(file):new BlobReader(file));
   try {
     const all = await reader.getEntries();
     const entries = all.filter(e => !e.directory && /\.(jpg|jpeg|png|webp|gif)$/i.test(e.filename) && !e.filename.startsWith('__MACOSX/')).sort((a,b)=>a.filename.localeCompare(b.filename,undefined,{numeric:true}));

@@ -65,3 +65,10 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 ## 0.1.6
 - Local reading activity, streaks, monthly time, heatmap and achievements.
 - Clarify imported archive storage duplication.
+
+## Beta 0.1.8
+- Restored original wordmark; removed in-app logo selection.
+- Theme search, custom accent, compact library, optional Android launcher icons.
+
+## Beta 0.1.9
+- Linked ZIP range reads, verified conversion of stored copies, system bar contrast and page navigation haptics.
