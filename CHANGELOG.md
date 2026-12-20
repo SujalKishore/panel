@@ -1,3 +1,10 @@
+## Beta 0.1.10
+- Fix linked ZIP reader TypeScript superclass access; enable skipLibCheck and CI typecheck.
+- Validate linked byte ranges and reject incomplete reads.
+- Relink moved originals by matching name, size and page count, preserving progress.
+- Roll back linked reference if copy deletion fails; improve page errors and layout constraints.
+- Clarify web storage estimates.
+
 ## Beta 0.1.0
 - 22 selectable color themes and 12 original in-app logo marks.
 - Live preview, theme filters, independent logo selection and reset.

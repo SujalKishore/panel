@@ -1,32 +1,33 @@
 {
   "name": "panel-reader",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "prebuild": "node scripts/prepare-rar.cjs",
-    "predev": "node scripts/prepare-rar.cjs"
+    "predev": "node scripts/prepare-rar.cjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.468.0",
+    "@capacitor/core": "^7.4.0",
     "@capacitor/android": "^7.4.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/browser": "^7.0.0",
-    "@capacitor/core": "^7.4.0",
-    "@zip.js/zip.js": "^2.28.0",
-    "lucide-react": "^0.468.0",
-    "next": "^15.5.0",
+    "@zip.js/zip.js": "^2.7.57",
     "node-unrar-js": "2.0.2",
-    "pdfjs-dist": "4.10.38",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "pdfjs-dist": "4.10.38"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.0",
+    "typescript": "^5.7.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.7.0"
+    "@capacitor/cli": "^7.4.0"
   }
 }
