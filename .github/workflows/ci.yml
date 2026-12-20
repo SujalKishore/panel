@@ -83,7 +83,9 @@ jobs:
           "$TOOLS/apksigner" verify --verbose --print-certs PANEL.apk > "$RUNNER_TEMP/panel-cert.txt"
           cat "$RUNNER_TEMP/panel-cert.txt"
           grep -F 'Signer #1 certificate SHA-256 digest: a8427bea5d0aeceaf1b9b1e36a910767654c41a4719582075075364f3594aabc' "$RUNNER_TEMP/panel-cert.txt"
-          "$TOOLS/aapt" dump badging PANEL.apk | grep -F "package: name='com.panel.reader' versionCode='5' versionName='0.0.5'"
+          VERSION=$(node -p "require('./package.json').version")
+          CODE=$(node -p "require('./package.json').version.split('.').reduce((a,b)=>a*1000+Number(b),0)")
+          "$TOOLS/aapt" dump badging PANEL.apk | grep -F "package: name='com.panel.reader' versionCode='$CODE' versionName='$VERSION'"
           sha256sum PANEL.apk
       - uses: actions/upload-artifact@v4
         with:

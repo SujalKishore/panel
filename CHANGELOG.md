@@ -22,3 +22,7 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 - JSON library metadata export and merge import (not comic files).
 - Retains native updater, package ID and storage keys; includes Android SDK package fix.
 - Online chapter reading, PDF/CBR and cloud sync are not included.
+
+## 0.0.6
+- Cover-first visual overhaul, compact library management, theme previews, refreshed navigation and statistics.
+- Preserve archive reader and signing configuration; derive APK verification version dynamically.
