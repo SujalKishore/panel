@@ -1,3 +1,27 @@
+## 0.3.0 — Premium design foundation
+- Theme-aware typography, spacing, surfaces, cover grids and navigation.
+- Accessible navigation state, focus rings and reduced-motion support.
+- Existing data, reader and discovery safety rules unchanged.
+
+## 0.2.9
+- Native Archive catalog requests on Android; browser timeout compatibility and malformed response handling.
+- Additional adult-content labels rejected.
+- Idempotent ZIP reader closure and rejection of reads after closure.
+
+## 0.2.8
+- Conservative online age filtering and interest-based discovery shortcuts.
+- Unclassified archive listings excluded; catalog availability may decrease.
+
+## 0.2.7 — Wishlist
+- Save catalog and manga titles, add manual wishes, prioritize, search, filter, add notes and move titles into the library.
+
+## 0.2.5 — Custom reading orders
+- Create, rename and delete journeys; add, link, reorder and check off issues.
+- Open linked library comics from a journey. Local checklist persistence.
+
+## 0.2.4
+- Offline encyclopedia with 32 entries, search, filters, bookmarks and event checklist navigation.
+
 ## 0.2.2
 - Filename inference and embedded ComicInfo metadata for ZIP/CBZ.
 - Refresh missing metadata without replacing manual fields.
@@ -91,3 +115,13 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 ## 0.2.1
 - Native Archive download transport with bounded temporary file and cleanup.
 - Six persistent event checklists.
+
+## 0.2.3
+- Dedicated manga discovery with AniList pagination, sorting and native requests.
+- Library-backed chapter tracking and official publisher links when supplied.
+
+## 0.2.6
+- Personal comic and manga release calendar with month navigation, date confidence, source links, editing and acquired tracking. No live release feed.
+
+## 0.3.1
+- Editorial home layout, horizontal resume cards, refined shortcuts, cover shelves and reduced-motion-aware press feedback.

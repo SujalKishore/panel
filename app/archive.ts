@@ -22,7 +22,9 @@ export async function openArchive(file: File | LinkInfo) {
     let metadata:ComicMetadata={};
     try {const meta=all.find(e=>!e.directory&&/(^|\/)ComicInfo\.xml$/i.test(e.filename));if(meta&&!meta.directory&&meta.getData&&meta.uncompressedSize<262144){const xml=await meta.getData(new TextWriter());metadata=parseComicInfo(xml);const node=new DOMParser().parseFromString(xml,'application/xml').querySelector('Page[Type="FrontCover"]');const n=node?.getAttribute('Image');if(n!=null&&/^\d+$/.test(n)&&Number(n)<entries.length)coverIndex=Number(n);}}catch{}
     let queue: Promise<unknown> = Promise.resolve();
+    let closed=false;let closing:ReturnType<typeof reader.close>|undefined;
     return {metadata,coverIndex,names:entries.map(e=>e.filename), read(index:number) {
+      if(closed)return Promise.reject(Error("Reader is closed"));
       const job=queue.then(async()=>{
         const entry=entries[index];
         if (!entry || entry.directory || !entry.getData) throw Error('Invalid page');
@@ -30,6 +32,6 @@ export async function openArchive(file: File | LinkInfo) {
         return entry.getData(new BlobWriter(ext==='jpg'||ext==='jpeg'?'image/jpeg':`image/${ext}`));
       });
       queue=job.catch(()=>{}); return job;
-    }, close(){return queue.then(()=>reader.close())}};
+    }, close(){closed=true;return closing??(closing=queue.then(()=>reader.close()))}};
   } catch(e) {await reader.close();throw e;}
 }

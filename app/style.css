@@ -77,3 +77,72 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:no
 .shell .books article,.shell .home-book,.shell .metadata-edit{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .shell .metadata-edit input{width:100%;min-width:0;box-sizing:border-box}
 .shell .r2retry{max-width:calc(100% - 24px);white-space:normal;overflow-wrap:anywhere}
+.manga-shelf{min-width:0}.manga-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.manga-grid article{display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid var(--border);border-radius:14px;padding:9px;overflow:hidden}.manga-grid img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.manga-grid a{color:var(--accent);font-size:12px;overflow-wrap:anywhere}.manga-grid small{font-size:11px}.manga-progress input{width:48px;min-width:0;text-align:center}.manga-progress .line{gap:4px}.manga-progress button{padding:6px}.manga-shelf select{max-width:100%}@media(min-width:650px){.manga-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.encyclopedia{min-width:0;display:grid;gap:12px}.ency-search,.ency-controls,.ency-top{display:flex;align-items:center;gap:10px}.ency-search input{flex:1;min-width:0}.ency-controls{flex-wrap:wrap;justify-content:space-between}.ency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.ency-entry{border:1px solid var(--line,#7775);border-radius:16px;padding:14px;min-width:0;overflow-wrap:anywhere}.ency-top{justify-content:space-between}.ency-entry h2{font-size:1.15rem;margin:8px 0}.ency-entry p{line-height:1.5}.ency-entry button,.ency-controls button{display:inline-flex;align-items:center;gap:6px}.ency-top button{flex-shrink:0}
+.custom-orders{display:grid;gap:12px;min-width:0}.custom-orders .co-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.custom-orders .co-row input{flex:1;min-width:100px}.custom-orders .co-item{display:grid;gap:8px;padding:12px;border:1px solid var(--line, #7775);border-radius:12px;min-width:0}.custom-orders .co-item label{display:flex;justify-content:flex-start;gap:10px;align-items:center}.custom-orders input[type=checkbox]{width:20px;flex:none}.custom-orders select{width:100%;min-width:0}.custom-orders progress{width:100%;accent-color:var(--accent)}
+
+.release-calendar{display:grid;gap:14px;min-width:0}.cal-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cal-nav strong{flex:1;text-align:center}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-grid>small{text-align:center;opacity:.65}.cal-grid button{min-width:0;padding:6px 0;min-height:44px;display:grid;place-items:center;gap:2px}.cal-grid button small{color:var(--accent);font-size:10px}.cal-grid button.active{outline:2px solid var(--accent);outline-offset:-2px}.cal-form{display:grid;gap:10px}.cal-form input,.cal-form select{width:100%;min-width:0}.cal-entry{display:grid;gap:8px}.cal-entry h3{margin:0}.cal-entry a{color:var(--accent);overflow-wrap:anywhere}
+.wishlist{display:grid;gap:12px;min-width:0}.wish-heading{display:flex;gap:12px;align-items:center;min-width:0}.wish-heading img{width:66px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.wish-heading div{min-width:0;overflow-wrap:anywhere}.wish-entry textarea{width:100%;min-height:60px}.wishlist>input,.wishlist>select{width:100%}
+
+/* 0.3.0 — shared editorial design system; preserve each theme palette. */
+.shell{--radius:14px;--panel-radius:18px;--gutter:20px;--subtle:color-mix(in srgb,var(--ink) 5%,var(--bg));--border:var(--line);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.shell main{max-width:1000px;padding-inline:var(--gutter);padding-top:calc(18px + env(safe-area-inset-top));scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shell main h1{font-size:clamp(29px,7vw,44px);line-height:1.12;letter-spacing:-.045em;font-weight:750;margin:12px 0 16px}
+.shell main h2{font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:700;margin:26px 0 12px}
+.shell main h3{letter-spacing:-.015em;line-height:1.35;font-weight:650}
+.shell header{min-height:48px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;letter-spacing:0}
+.shell header .wordmark{font-size:28px;font-weight:900;letter-spacing:-2px}
+.shell header button{border-radius:12px;min-width:44px;min-height:44px;box-shadow:none}
+.shell button,.shell select,.shell input:not([type=file]):not([type=checkbox]):not([type=range]):not([type=color]),.shell textarea{border-radius:var(--radius);box-shadow:none}
+.shell button{font-weight:600;transition:background-color .15s,border-color .15s,opacity .15s}
+.shell button:disabled{opacity:.45;cursor:not-allowed}
+.shell :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell .primary{border:1px solid transparent;font-weight:700}
+.shell .search{gap:8px;margin:14px 0 20px}.shell .search input{min-width:0;padding:12px 14px;min-height:46px}
+.shell .filters{flex-wrap:nowrap;gap:8px;scrollbar-width:none;padding:3px 0 7px}.shell .filters button{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:9px 15px}
+.shell .bottom{background:var(--bg);border-top:1px solid var(--line);box-shadow:none;padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:2px}
+.shell .bottom button{background:transparent!important;min-height:55px;border-radius:12px;color:var(--muted);font-size:10px;gap:3px;font-weight:550}
+.shell .bottom button svg{box-sizing:content-box;padding:5px 13px;border-radius:12px;stroke-width:1.8}
+.shell .bottom button.active svg{background:color-mix(in srgb,var(--accent) 13%,var(--bg));stroke-width:2.2;padding:5px 13px;border-radius:12px}
+.shell .bottom button.active{font-weight:750}
+.shell .books{gap:20px 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+.shell .cover{border-radius:9px;border:1px solid var(--line);box-shadow:0 4px 12px #0002;background:var(--surface)}
+.shell .books article h3{font-size:14px;margin:7px 0 9px}.shell .books article small{font-size:11px;margin-top:9px}
+.shell .home-book{flex-basis:142px;gap:7px}.shell .home-rail{gap:14px;scrollbar-width:none}
+.shell .home-shortcuts button,.shell .quick button{min-height:48px;border-radius:var(--radius)}
+.shell .settingsgroup,.shell .library-control,.shell .activity-card,.shell .ency-entry,.shell .custom-orders .co-item,.shell .manga-grid article{border-radius:var(--panel-radius);border:1px solid var(--line);background:var(--subtle);box-shadow:none}
+.shell .settingsgroup{padding:16px}.shell .stats section{border:1px solid var(--line);background:var(--subtle);border-radius:var(--panel-radius)}
+.shell .stats h1{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.shell .progress{height:4px;border-radius:99px}.shell .progress span{border-radius:99px}
+.shell .manga-grid img{border-radius:9px}.shell .manga-grid article{padding:8px}
+.shell .home-welcome{padding-top:10px}.shell .home-welcome h1{font-size:clamp(34px,8vw,48px)}
+@media(max-width:420px){.shell{--gutter:16px}.shell .books{grid-template-columns:repeat(2,minmax(0,1fr))}.shell[data-density=compact] .books{grid-template-columns:repeat(3,minmax(0,1fr))}.shell .bottom button{font-size:10px}.shell .bottom button svg,.shell .bottom button.active svg{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){.shell button{transition:none}.shell .home-rail{scroll-behavior:auto}}
+
+/* 0.3.1 — editorial home, theme-aware surfaces and compositor-friendly feedback */
+.shell .home3{gap:30px;padding-bottom:12px}
+.shell .home-welcome{padding:12px 0 0;align-items:flex-end}
+.shell .home-welcome h1{font-size:clamp(38px,10vw,60px);letter-spacing:-.06em;margin:6px 0 9px}
+.shell .home-welcome small{font-size:10px;letter-spacing:.18em}
+.shell .home-welcome .import-mobile{border-radius:999px;padding:10px 16px;min-height:44px;background:var(--accent);color:var(--bg);font-weight:700}
+.shell .home-shortcuts{grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:8px}
+.shell .home-shortcuts button{background:transparent;border:0;gap:8px;font-size:11px;padding:8px 2px;min-height:68px}
+.shell .home-shortcuts button svg{box-sizing:content-box;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--ink) 7%,var(--bg));color:var(--ink);stroke-width:1.7}
+.shell .home-shelf .section-heading{margin-bottom:14px;align-items:center}
+.shell .home-shelf .section-heading button{background:transparent;border:0;color:var(--muted);font-size:12px;padding:8px 0;white-space:nowrap}
+.shell .home-rail{gap:14px;padding:3px 2px 12px;scroll-padding-inline:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shell .home-book{flex-basis:clamp(112px,34vw,166px);border:0;background:transparent;gap:9px}
+.shell .home-book .cover{border:0;border-radius:10px;box-shadow:0 5px 12px #0003}
+.shell .home-book-info{display:grid;gap:6px;min-width:0;text-align:left}
+.shell .home-book-info strong{font-size:14px;line-height:1.35;letter-spacing:-.015em}
+.shell .home-book-info small{font-size:11px}
+.shell .resume-shelf .home-book{flex:0 0 min(100%,410px);display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);align-items:center;gap:16px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));border:1px solid var(--line)}
+.shell .resume-shelf .home-book-info{gap:10px}
+.shell .resume-shelf .home-book-info strong{font-size:clamp(16px,4.8vw,23px);letter-spacing:-.035em;line-height:1.2}
+.shell .resume-action{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--accent);font-size:12px;font-weight:750;margin-top:6px}
+.shell .home-collections button{background:color-mix(in srgb,var(--ink) 5%,var(--bg));border:0;border-radius:16px;min-height:100px;gap:8px}
+.shell .home3 .goal{border-radius:18px;padding:16px;background:color-mix(in srgb,var(--accent) 8%,var(--bg));border:0}
+.shell .home-custom{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0;color:var(--muted)}
+.shell .home3 button,.shell .bottom button{transition:transform .16s ease,background-color .18s ease,opacity .18s ease}
+.shell .home3 button:active,.shell .bottom button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.shell .home3 button,.shell .bottom button{transition:none;transform:none!important}}
