@@ -61,3 +61,7 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 ## Beta 0.1.5
 - Fixed viewport shell and independently scrolling content; constrained release notes and removed raw URLs.
 - Added on-demand PDF page rendering and PDF cover generation.
+
+## 0.1.6
+- Local reading activity, streaks, monthly time, heatmap and achievements.
+- Clarify imported archive storage duplication.
