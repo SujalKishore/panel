@@ -1,3 +1,9 @@
+# Beta 0.0.9
+- CBR/RAR enabled in library picker and expanded MIME filters.
+- Preserve browser webpack fix.
+- Update storage preflight and failed download cleanup.
+- Beta branding; numeric release tags retained.
+
 ## 0.0.8
 - CBR/RAR import and page extraction in a dedicated worker.
 - Archive signature detection and clearer import errors.

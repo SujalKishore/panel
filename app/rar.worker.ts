@@ -7,7 +7,7 @@ self.onmessage=async (event:MessageEvent)=>{
  const {id,kind,buffer,index}=event.data;
  try {
   if(kind==='open'){
-   const response=await fetch('/unrar.wasm');
+   const response=await fetch(new URL('/unrar.wasm',self.location.origin).href);
    if(!response.ok)throw Error('RAR decoder unavailable');
    extractor=await createExtractorFromData({data:buffer,wasmBinary:await response.arrayBuffer()});
    const list=extractor.getFileList();

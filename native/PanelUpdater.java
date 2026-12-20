@@ -44,6 +44,7 @@ public class PanelUpdater extends Plugin {
                 c=(HttpURLConnection)new URL(url).openConnection(); c.setConnectTimeout(20000); c.setReadTimeout(30000); c.setInstanceFollowRedirects(true);
                 if(c.getResponseCode()!=200) throw new IOException("HTTP "+c.getResponseCode());
                 long total=c.getContentLengthLong(), count=0; int last=-1;
+                if(total>0 && dir.getUsableSpace()<total*3+100L*1024*1024) throw new IOException("Insufficient internal storage for update. Free space and retry.");
                 String expected=call.getString("sha256", "");
                 if(!expected.matches("[a-fA-F0-9]{64}")) throw new IOException("Release checksum unavailable");
                 MessageDigest digest=MessageDigest.getInstance("SHA-256");
@@ -57,7 +58,7 @@ public class PanelUpdater extends Plugin {
                 if(!temp.renameTo(target)) throw new IOException("Could not save APK");
                 validate(target); this.target=target;
                 call.resolve();
-            } catch(Exception e){temp.delete();call.reject(e.getMessage());} finally {if(c!=null)c.disconnect();busy.set(false);}
+            } catch(Exception e){temp.delete();target.delete();call.reject(e.getMessage());} finally {if(c!=null)c.disconnect();busy.set(false);}
         }).start();
     }
     @PluginMethod public void install(PluginCall call) {

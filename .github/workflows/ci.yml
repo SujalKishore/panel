@@ -103,7 +103,7 @@ jobs:
             echo "Release $TAG already exists. Increment package.json version for a new release."
             exit 0
           fi
-          gh release create "$TAG" PANEL.apk --target "$GITHUB_SHA" --title "PANEL $TAG" --generate-notes --latest
+          gh release create "$TAG" PANEL.apk --target "$GITHUB_SHA" --title "PANEL Beta ${TAG#v}" --generate-notes --latest
       - name: Cleanup signing files
         if: always()
         run: rm -f "$RUNNER_TEMP/panel.jks"
