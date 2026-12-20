@@ -79,3 +79,6 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 
 ## Beta 0.1.9
 - Linked ZIP range reads, verified conversion of stored copies, system bar contrast and page navigation haptics.
+
+## 0.2.0
+- Paginated Internet Archive public-domain discovery, permission recheck, cancellable downloads and offline reading. Commercial catalog links remain external.
