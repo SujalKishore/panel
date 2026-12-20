@@ -1,3 +1,6 @@
+## 0.0.7
+- Native PackageInstaller sessions, unique APK names, SHA-256 verification using GitHub release asset digest, package/version/signature checks and installer status messages.
+
 # v0.0.5 — Performance hotfix
 - Random-access CBZ reading from stored blobs; serial on-demand extraction.
 - Three-page cache in single mode; five-page batches in vertical mode.
