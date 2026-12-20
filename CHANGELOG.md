@@ -1,3 +1,8 @@
+## Beta 0.1.0
+- 22 selectable color themes and 12 original in-app logo marks.
+- Live preview, theme filters, independent logo selection and reset.
+- Existing archive and updater code retained.
+
 # Beta 0.0.9
 - CBR/RAR enabled in library picker and expanded MIME filters.
 - Preserve browser webpack fix.
