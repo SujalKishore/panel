@@ -9,3 +9,6 @@ Create a permanent signing key on a trusted computer: `keytool -genkeypair -keys
 
 ## Local development
 Node 22: npm install; npm run dev. Production: npm run build; npx cap add android; npx cap sync android. Android SDK 35 and JDK 21 required. Build and device behavior have not been verified in this environment.
+
+## Single-repository workflow (replaces earlier manual tag instructions)
+The build automatically embeds the GitHub owner/repository and package.json version. No config edit or manual tag is needed. Pushes build an artifact; to publish, run Android APK manually on main with Publish enabled. Signing secrets are required for publication. Existing releases are never overwritten; increment package.json for each new version. The built-in GitHub token publishes the release. Use a public repository for unauthenticated update checks. No external hosting is required.
