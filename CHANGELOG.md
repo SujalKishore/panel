@@ -82,3 +82,7 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 
 ## 0.2.0
 - Paginated Internet Archive public-domain discovery, permission recheck, cancellable downloads and offline reading. Commercial catalog links remain external.
+
+## 0.2.1
+- Native Archive download transport with bounded temporary file and cleanup.
+- Six persistent event checklists.

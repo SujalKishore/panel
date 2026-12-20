@@ -34,3 +34,5 @@ for name,palette in colors.items():
 tree.write(p,encoding='utf-8',xml_declaration=True)
 shutil.copy('native/PanelDevice.java',java/'PanelDevice.java')
 p=java/'MainActivity.java';s=p.read_text();s=s if 'registerPlugin(PanelDevice.class)' in s else s.replace('registerPlugin(PanelFiles.class);','registerPlugin(PanelFiles.class);\n        registerPlugin(PanelDevice.class);');p.write_text(s)
+shutil.copy('native/PanelOnline.java',java/'PanelOnline.java')
+p=java/'MainActivity.java';s=p.read_text();s=s if 'registerPlugin(PanelOnline.class)' in s else s.replace('registerPlugin(PanelFiles.class);','registerPlugin(PanelFiles.class);\n        registerPlugin(PanelOnline.class);');p.write_text(s)
