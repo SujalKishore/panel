@@ -1,3 +1,8 @@
+## 0.2.2
+- Filename inference and embedded ComicInfo metadata for ZIP/CBZ.
+- Refresh missing metadata without replacing manual fields.
+- Publisher, writer, year, volume and summary editing.
+
 ## Beta 0.1.10
 - Fix linked ZIP reader TypeScript superclass access; enable skipLibCheck and CI typecheck.
 - Validate linked byte ranges and reject incomplete reads.
