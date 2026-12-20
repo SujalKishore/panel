@@ -53,3 +53,7 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 
 ## 0.1.2
 - Series and issue metadata, named collections, grouping, list layout, bulk status and collection editing.
+
+## Beta 0.1.4
+- Offline local cover thumbnails, sequential backfill and retry.
+- Storage estimate and avoidance of redundant archive writes.

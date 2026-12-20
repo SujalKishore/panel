@@ -1,0 +1,11 @@
+import {openArchive} from './archive';
+import {loadComic} from './storage';
+export async function makeCover(source:Awaited<ReturnType<typeof openArchive>>):Promise<Blob>{
+ const named=source.names.findIndex(n=>/^(front[ _-]?cover|cover)([ _-]?\d+)?\./i.test(n.split('/').pop()||''));
+ const indices=Array.from(new Set([source.coverIndex??-1,named,0,1,2].filter(i=>i>=0&&i<source.names.length)));
+ for(const i of indices){let url='';try{const blob=await source.read(i);url=URL.createObjectURL(blob);const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,320/img.width,480/img.height);const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);const result=await new Promise<Blob|null>(r=>canvas.toBlob(r,'image/jpeg',.78));canvas.width=canvas.height=1;if(result)return result;}catch{}finally{if(url)URL.revokeObjectURL(url)}}throw Error('No readable cover');
+}
+function store():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open('panel-covers',1);r.onupgradeneeded=()=>r.result.createObjectStore('covers');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+export async function getCover(id:string):Promise<Blob|undefined>{const d=await store();try{return await new Promise((resolve,reject)=>{const r=d.transaction('covers').objectStore('covers').get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{d.close()}}
+export async function putCover(id:string,b:Blob){const d=await store();try{await new Promise<void>((resolve,reject)=>{const t=d.transaction('covers','readwrite');t.objectStore('covers').put(b,id);t.oncomplete=()=>resolve();t.onabort=t.onerror=()=>reject(t.error)})}finally{d.close()}}
+export async function backfillCover(id:string){const existing=await getCover(id);if(existing)return existing;const f=await loadComic(id);if(!f)throw Error('Missing archive');const a=await openArchive(f);try{const b=await makeCover(a);await putCover(id,b);return b}finally{await a.close()}}

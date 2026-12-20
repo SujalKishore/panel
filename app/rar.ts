@@ -9,6 +9,6 @@ export async function openRar(file:File){
  try{
   const buffer=await file.arrayBuffer();
   const result=await request({kind:'open',buffer},[buffer]);
-  return {names:result.names as string[],read:async(index:number):Promise<Blob>=> (await request({kind:'read',index})).blob,close};
+  return {coverIndex:undefined as number|undefined,names:result.names as string[],read:async(index:number):Promise<Blob>=> (await request({kind:'read',index})).blob,close};
  }catch(e){await close();throw e;}
 }
