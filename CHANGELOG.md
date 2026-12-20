@@ -46,3 +46,10 @@ Gradle release signing, certificate and alignment checks, automatic publishing, 
 ## 0.0.6
 - Cover-first visual overhaul, compact library management, theme previews, refreshed navigation and statistics.
 - Preserve archive reader and signing configuration; derive APK verification version dynamically.
+
+## Beta 0.1.1
+- Immersive reader overlay, double-page layout, tap zones, zoom gestures, fit controls and numbered page navigator.
+- Vertical reading retains five-page batches to bound memory use.
+
+## 0.1.2
+- Series and issue metadata, named collections, grouping, list layout, bulk status and collection editing.
