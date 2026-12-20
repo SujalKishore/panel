@@ -10,23 +10,23 @@
     "predev": "node scripts/prepare-rar.cjs"
   },
   "dependencies": {
-    "next": "^15.5.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0",
-    "@capacitor/core": "^7.4.0",
     "@capacitor/android": "^7.4.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/browser": "^7.0.0",
-    "@zip.js/zip.js": "^2.7.57",
+    "@capacitor/core": "^7.4.0",
+    "@zip.js/zip.js": "^2.28.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
     "node-unrar-js": "2.0.2",
-    "pdfjs-dist": "4.10.38"
+    "pdfjs-dist": "4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
+    "@capacitor/cli": "^7.4.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@capacitor/cli": "^7.4.0"
+    "typescript": "^5.7.0"
   }
 }
